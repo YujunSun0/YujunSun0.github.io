@@ -33,13 +33,13 @@ export const highlights: Highlight[] = [
     detail: "30+ 상담 페이지 단일 플랫폼 통합"
   },
   {
-    value: "50%",
-    label: "콘텐츠 반영 리드타임 단축",
-    detail: "Strapi CMS·권한 체계 구축"
+    value: "2,000명",
+    label: "캠페인 동시 접속 부하 검증",
+    detail: "Strapi CMS 운영 · Playwright E2E 20개"
   },
   {
-    value: "PHP → React",
-    label: "결제 금액 계산 로직 이관",
-    detail: "견적·실결제 금액 불일치 방지"
+    value: "PHP → Next.js",
+    label: "토탈셀러 레거시 전면 마이그레이션",
+    detail: "기존 회원 이관·계정 통합·인증 일원화"
   }
 ]

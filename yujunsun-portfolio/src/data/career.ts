@@ -27,15 +27,12 @@ export const companies: Company[] = [
     projectSlugs: [
       "partner-platform",
       "content-management",
-      "seldoc-subscription",
       "keyword-analysis",
-      "seller-marketplace"
+      "seller-marketplace",
+      "totalseller-migration"
     ],
     bulletsLabel: "그 외 작업",
     bullets: [
-      {
-        text: "PHP 기반 레거시 서비스를 Next.js(App Router) + TypeScript로 전면 마이그레이션"
-      },
       {
         text: "온라인·오프라인 강의 서비스 — ReactPlayer 기반 이어보기, 아임포트 결제"
       }
