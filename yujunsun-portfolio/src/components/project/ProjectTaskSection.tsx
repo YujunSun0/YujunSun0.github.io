@@ -1,5 +1,6 @@
 import styled from "styled-components"
 import type { ProjectTask } from "@/data/projects"
+import ProjectDiagram from "./ProjectDiagram"
 
 const ProjectTaskSection = ({
   task,
@@ -21,11 +22,22 @@ const ProjectTaskSection = ({
           </Step>
         ))}
       </Steps>
+      {task.diagram && (
+        <TaskDiagram>
+          <ProjectDiagram diagram={task.diagram} />
+        </TaskDiagram>
+      )}
     </Section>
   )
 }
 
 export default ProjectTaskSection
+
+const TaskDiagram = styled.div`
+  & > figure {
+    margin-top: 2.8rem;
+  }
+`
 
 const Section = styled.section`
   margin-top: 6.4rem;

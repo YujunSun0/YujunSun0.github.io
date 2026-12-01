@@ -36,6 +36,8 @@ export type TaskStepLabel = "상황" | "문제" | "판단" | "구현" | "해결"
 export interface ProjectTask {
   title: string
   steps: Array<{ label: TaskStepLabel; text: string }>
+  /** 이 작업을 설명하는 구조도 (단계 아래에 보입니다) */
+  diagram?: ProjectDiagram
 }
 
 export interface ProjectMetaItem {
