@@ -18,7 +18,7 @@ export const profile = {
     "연매출 300억 규모 이커머스 기업에서 초기 개발팀의 프론트엔드를 단독으로 맡아, 신규 기능 개발부터 레거시 마이그레이션, 운영 자동화까지 해결해왔습니다. 반복되는 개발·운영 비효율을 찾아 구조로 바꾸고, 개발 리소스와 운영 리드타임을 줄이는 데 집중합니다.",
   email: "cons202@gmail.com",
   /** public/ 아래에 이력서 PDF를 넣고 경로를 적으면 헤더에 다운로드 버튼이 표시됩니다. 예: "/resume.pdf" */
-  resumeUrl: "/resume.pdf" as string | null
+  resumeUrl: "/선유준_이력서.pdf" as string | null
 }
 
 export const profileLinks: ProfileLink[] = [
