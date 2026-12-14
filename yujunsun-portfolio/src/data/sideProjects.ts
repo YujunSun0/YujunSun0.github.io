@@ -2,6 +2,7 @@ import deepdevMain from "@assets/projects/deepdev/01-main-deepdev.png"
 import blogMain from "@assets/projects/blog/01-main-tech.png"
 import audioStudioMain from "@assets/projects/audio-studio/01-main-audio-studio.png"
 import onginoteMain from "@assets/projects/onginote/01-main-onginote.png"
+import deckgakMain from "@assets/projects/deckgak/01-main-deckgak.png"
 
 export type SideProjectStatus = "live" | "local" | "prototype"
 
@@ -20,6 +21,20 @@ export interface SideProject {
 }
 
 export const sideProjects: SideProject[] = [
+  {
+    name: "덱각",
+    status: "live",
+    description:
+      "유튜브 공략 영상을 AI로 매일 분석해 '이 템이 나오면 이 덱'을 알려주는 롤토체스 덱 추천 사이트. Claude Code를 개발 에이전트로 두고 명세·규칙·검증 절차로 일을 맡겼고, 영상 분석은 Gemini 무료 등급으로 비용 없이 돌립니다. 티어는 AI가 아닌 라이엇 전적으로 계산합니다.",
+    stack: "Next.js · TypeScript · Supabase · Gemini API · Claude Code",
+    siteUrl: "https://deckgak.vercel.app/",
+    detailSlug: "deckgak",
+    image: {
+      src: deckgakMain,
+      alt: "덱각 홈 — 지금 뜨는 덱 카드 목록"
+    },
+    published: true
+  },
   {
     name: "온기노트",
     status: "live",
