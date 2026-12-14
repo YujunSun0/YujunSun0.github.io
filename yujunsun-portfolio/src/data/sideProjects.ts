@@ -2,7 +2,7 @@ import deepdevMain from "@assets/projects/deepdev/01-main-deepdev.png"
 import blogMain from "@assets/projects/blog/01-main-tech.png"
 import audioStudioMain from "@assets/projects/audio-studio/01-main-audio-studio.png"
 import onginoteMain from "@assets/projects/onginote/01-main-onginote.png"
-import deckgakMain from "@assets/projects/deckgak/01-main-deckgak.png"
+import deckgakMain from "@assets/projects/deckgak/05-finder-deckgak.png"
 
 export type SideProjectStatus = "live" | "local" | "prototype"
 
@@ -31,7 +31,7 @@ export const sideProjects: SideProject[] = [
     detailSlug: "deckgak",
     image: {
       src: deckgakMain,
-      alt: "덱각 홈 — 지금 뜨는 덱 카드 목록"
+      alt: "덱각 덱 찾기 — 가진 템과 기물로 갈 만한 덱 추천"
     },
     published: true
   },

@@ -15,9 +15,9 @@ import onginoteSummary from "@assets/projects/onginote/04-summary-onginote.png"
 import onginotePerson from "@assets/projects/onginote/05-person-onginote.png"
 import onginoteHome from "@assets/projects/onginote/06-home-onginote.png"
 import deckgakMain from "@assets/projects/deckgak/01-main-deckgak.png"
+import deckgakFinder from "@assets/projects/deckgak/05-finder-deckgak.png"
 import deckgakTier from "@assets/projects/deckgak/02-tier-deckgak.png"
 import deckgakDeck from "@assets/projects/deckgak/03-deck-deckgak.png"
-import deckgakFaq from "@assets/projects/deckgak/04-faq-deckgak.png"
 
 const SIDE = "개인 프로젝트"
 
@@ -50,6 +50,12 @@ export const sideProjectDetails: ProjectDetail[] = [
     links: [{ label: "서비스 바로가기", href: "https://deckgak.vercel.app/" }],
     images: [
       {
+        src: deckgakFinder,
+        alt: "덱각 덱 찾기 — 가진 템과 기물로 갈 만한 덱 추천",
+        caption:
+          "덱 찾기 — 가진 템과 기물을 고르면 갈 만한 덱과 다음 행동을 알려줌 (라이엇 확인 후 공개 예정)"
+      },
+      {
         src: deckgakMain,
         alt: "덱각 홈 — 지금 뜨는 덱 카드 목록",
         caption: "홈 — 최근 5일 공략 영상이 많이 다룬 '지금 뜨는 덱'"
@@ -63,11 +69,6 @@ export const sideProjectDetails: ProjectDetail[] = [
         src: deckgakDeck,
         alt: "덱각 덱 상세 — 가는 조건, 전적, 배치표",
         caption: "덱 상세 — 가는 조건 한 문장, 전적, 공략 영상에서 읽은 배치"
-      },
-      {
-        src: deckgakFaq,
-        alt: "덱각 자주 묻는 질문",
-        caption: "자주 묻는 질문 — 티어 기준과 갱신 주기를 코드 값으로 표시"
       }
     ],
     diagram: {
