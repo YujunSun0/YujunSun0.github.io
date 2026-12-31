@@ -3,6 +3,7 @@ import blogMain from "@assets/projects/blog/01-main-tech.png"
 import audioStudioMain from "@assets/projects/audio-studio/01-main-audio-studio.png"
 import onginoteMain from "@assets/projects/onginote/01-main-onginote.png"
 import deckgakMain from "@assets/projects/deckgak/05-finder-deckgak.png"
+import checkflowMain from "@assets/projects/checkflow/01-ai-step-checkflow.png"
 
 export type SideProjectStatus = "live" | "local" | "prototype"
 
@@ -32,6 +33,19 @@ export const sideProjects: SideProject[] = [
     image: {
       src: deckgakMain,
       alt: "덱각 덱 찾기 — 가진 템과 기물로 갈 만한 덱 추천"
+    },
+    published: true
+  },
+  {
+    name: "체크플로",
+    status: "local",
+    description:
+      "AI가 일하고, 사람이 봐야 할 곳에서 멈추는 데스크톱 업무 자동화 앱. 외부 프로그램에 맡기던 덱각의 쇼츠 제작(11단계)을 직접 만든 Electron 앱으로 옮겼습니다. AI 단계는 내 PC의 Claude Code 구독으로 돌고, 사람이 확인하기 전에는 업로드가 실행되지 않습니다.",
+    stack: "Electron · Node.js · Claude Code (headless)",
+    detailSlug: "checkflow",
+    image: {
+      src: checkflowMain,
+      alt: "체크플로 — AI 단계 결과와 Claude 사용량"
     },
     published: true
   },

@@ -18,6 +18,10 @@ import deckgakMain from "@assets/projects/deckgak/01-main-deckgak.png"
 import deckgakFinder from "@assets/projects/deckgak/05-finder-deckgak.png"
 import deckgakTier from "@assets/projects/deckgak/02-tier-deckgak.png"
 import deckgakDeck from "@assets/projects/deckgak/03-deck-deckgak.png"
+import checkflowAiStep from "@assets/projects/checkflow/01-ai-step-checkflow.png"
+import checkflowGate from "@assets/projects/checkflow/02-gate-checkflow.png"
+import checkflowRetry from "@assets/projects/checkflow/03-retry-checkflow.png"
+import checkflowDone from "@assets/projects/checkflow/04-done-checkflow.png"
 
 const SIDE = "개인 프로젝트"
 
@@ -221,6 +225,145 @@ export const sideProjectDetails: ProjectDetail[] = [
     ],
     learnings:
       "AI에게 일을 많이 맡길수록, 무엇을 맡기지 않을지를 먼저 정하는 게 중요했습니다. 명세와 규칙이 있으면 AI는 끝까지 실행하고, 사람은 방향과 판단에 집중할 수 있었습니다. 또 AI의 결과는 '좋아 보인다'가 아니라 정답표와 채점 스크립트로 재야 고칠 곳이 보였습니다. 3/10이 10/10이 되고 82%가 91%가 된 것은 모델을 바꿔서가 아니라, 틀린 이유를 하나씩 숫자로 확인했기 때문입니다."
+  },
+  {
+    slug: "checkflow",
+    company: SIDE,
+    period: "2026.12 – 사용 중",
+    name: "체크플로",
+    outcome:
+      "AI가 여러 단계를 이어서 일하되, 사람이 확인하기 전에는 다음으로 넘어가지 않는 업무 자동화 앱",
+    summary:
+      "AI 작업, 프로그램 실행, 사람 확인을 단계로 이어 붙여 돌리는 데스크톱 앱입니다. 덱각의 쇼츠 제작에 실제로 쓰고 있습니다.",
+    lead: "덱각의 쇼츠는 '유튜브 조사 → 덱 고르기 → 덱 확인(사람) → 원고 → 원고 검수 → 목소리 → 영상 → 표지 → 업로드 초안 → 최종 확인 → 업로드' 11단계로 만듭니다. 처음에는 외부 AI 워크플로우 프로그램에 맡겼는데, 단계가 많아질수록 어디서 멈췄는지, 무엇을 다시 해야 하는지, 비용이 얼마나 드는지 보기 어려웠습니다. 그래서 같은 흐름을 직접 만든 Electron 앱으로 옮겼습니다. AI 단계는 이 PC의 Claude Code를 실행해 구독 안에서 처리하므로 API 키가 필요 없습니다. 개발자가 아니어도 쓸 수 있게 화면 문구는 모두 쉬운 한국어로 쓰고, 버튼은 '실행', '확인하고 계속', '이 단계부터 다시' 세 가지로 줄였습니다.",
+    meta: [
+      { label: "역할", lines: ["1인 기획·개발", "AI 에이전트와 협업"] },
+      {
+        label: "운영",
+        lines: ["내 PC에서 실행 (트레이 상주)", "매일 정한 시간 예약 실행"]
+      },
+      {
+        label: "기술",
+        lines: ["Electron, Node.js,", "Claude Code (headless, stream-json)"]
+      },
+      {
+        label: "AI 활용",
+        lines: ["단계별 Claude Code 실행", "단계별 사용량·한도 기록"]
+      }
+    ],
+    images: [
+      {
+        src: checkflowAiStep,
+        alt: "체크플로 AI 단계 결과 화면",
+        caption:
+          "실제 쇼츠 제작 실행 — AI 단계의 결과와 Claude 사용량(API 요금 환산, 5시간·7일 한도 변화)"
+      },
+      {
+        src: checkflowGate,
+        alt: "체크플로 사람 확인 단계",
+        caption:
+          "사람 확인 — 원고·검수 결과·영상을 미리 보고 '확인하고 계속'을 눌러야 업로드로 넘어감 (데모 작업)"
+      },
+      {
+        src: checkflowRetry,
+        alt: "체크플로 다시 하기",
+        caption:
+          "다시 하기 — 고칠 단계와 메모를 고르면, AI가 그 메모를 보고 그 단계부터 다시 함 (데모 작업)"
+      },
+      {
+        src: checkflowDone,
+        alt: "체크플로 11단계 완료 화면",
+        caption: "실제 실행 — 11단계를 마치고 비공개 업로드까지 끝난 모습"
+      }
+    ],
+    diagram: {
+      type: "flow",
+      steps: [
+        { title: "AI 작업", description: "Claude Code가 조사·원고·영상" },
+        { title: "사람 확인", description: "미리 보고 확인 / 메모 남기기" },
+        { title: "AI 작업", description: "메모를 반영해 이어서 제작" },
+        { title: "최종 확인", description: "영상·표지·업로드 초안 확인" },
+        { title: "프로그램 실행", description: "확인 뒤에만 비공개 업로드" }
+      ],
+      caption:
+        "단계는 세 종류(AI 작업, 프로그램 실행, 사람 확인)뿐입니다. 작업은 JSON 파일 하나로 정의하고, 확인 단계가 끝나기 전에는 다음 단계가 실행되지 않습니다."
+    },
+    tasks: [
+      {
+        title: "AI가 확인 단계를 건너뛰지 못하게 막기",
+        steps: [
+          {
+            label: "문제",
+            text: "AI에게 '업로드 초안까지만 만들어'라고 지시해도, 지시문만으로는 AI가 업로드 명령을 직접 실행하지 않는다고 보장할 수 없었습니다. 공개 채널에 올라가는 일은 되돌리기 어렵습니다."
+          },
+          {
+            label: "판단",
+            text: "막는 일을 지시문이 아니라 프로그램이 하게 했습니다. 업로드는 AI 단계가 아닌 별도의 '프로그램 실행' 단계로 빼고, 그 앞에 사람 확인 단계를 둡니다."
+          },
+          {
+            label: "구현",
+            text: "AI 단계를 실행할 때 업로드 명령을 금지 목록에 넣고, 그래도 AI가 쓰려는 명령을 실시간 출력(stream-json)에서 읽다가 업로드 명령이 보이면 그 자리에서 프로세스를 끊습니다. 확인 단계는 '확인하고 계속'을 누르기 전까지 상태를 '확인 기다림'으로 두고 다음 단계를 시작하지 않습니다."
+          },
+          {
+            label: "결과",
+            text: "실제 쇼츠 제작에서 업로드는 최종 확인 뒤에만 실행됨. 확인 대기·업로드 차단·다시 하기를 포함한 엔진 시험 11개로 확인"
+          }
+        ]
+      },
+      {
+        title: "사람 확인이 실제로 오류를 잡은 사례",
+        steps: [
+          {
+            label: "상황",
+            text: "첫 실제 실행에서 최종 확인 화면의 영상을 보다가, 쇼츠에 쓴 덱 배치표가 고른 덱(블라디미르·스미치)이 아니라 다른 덱(클래식 진)으로 그려진 것을 발견했습니다."
+          },
+          {
+            label: "해결",
+            text: "원인은 앱이 아니라 덱각 사이트의 배치표 계산이었습니다. 새 패치의 덱을 이전 패치 전적에서 찾다가 비슷한 다른 덱에 붙인 것이어서, 공략 영상들의 후반 배치와 맞지 않으면 영상 배치를 쓰도록 사이트 규칙을 고쳐 배포했습니다. 그다음 체크플로에서 '원고 검수' 단계부터 메모와 함께 다시 돌렸습니다."
+          },
+          {
+            label: "결과",
+            text: "검수 이후 5단계만 다시 돌아 고친 배치표로 영상을 새로 만든 뒤 비공개로 업로드. 업로드가 확인 뒤로 묶여 있어 잘못된 영상은 올라가지 않음"
+          }
+        ]
+      },
+      {
+        title: "구독으로 돌리는 AI의 사용량을 숫자로 보기",
+        steps: [
+          {
+            label: "문제",
+            text: "API 키 대신 Claude Code 구독으로 돌리니 청구서가 없어서, 쇼츠 한 편에 AI를 얼마나 쓰는지, 하루에 몇 편까지 돌릴 수 있는지 알 수 없었습니다."
+          },
+          {
+            label: "구현",
+            text: "Claude Code의 실시간 출력에서 단계가 끝날 때의 사용량(API 요금 환산, 토큰, 소요 시간)과 5시간·7일 한도 사용률을 읽어 단계별로 저장하고, 화면 위쪽에 실행 전체 합계를 보여줍니다."
+          },
+          {
+            label: "결과",
+            text: "쇼츠 한 편은 API 요금으로 치면 약 6달러어치, 한 번 고쳐 다시 돌리면 약 9달러어치. 같은 시간에 다른 작업도 함께 해서 한도 사용률은 참고값으로만 봄"
+          }
+        ]
+      },
+      {
+        title: "멈추거나 꺼져도 이어서 할 수 있게",
+        steps: [
+          {
+            label: "문제",
+            text: "11단계 중 하나가 실패하면 처음부터 다시 돌려야 했고, 앱이 꺼지면 어디까지 했는지 알 수 없었습니다. 윈도우 명령 출력의 한글이 깨져 실패 이유를 읽기 어렵기도 했습니다."
+          },
+          {
+            label: "구현",
+            text: "실행마다 단계 상태와 기록을 파일로 저장하고, 앱이 켜질 때 '진행 중'으로 남은 단계는 실패로 바꿔 그 단계부터 다시 할 수 있게 했습니다. 명령 출력은 줄 단위로 UTF-8로 읽어 보고, 맞지 않으면 CP949로 다시 읽습니다."
+          },
+          {
+            label: "결과",
+            text: "업로드 단계에서 유튜브 로그인이 만료됐을 때도 다시 로그인한 뒤 업로드 단계만 다시 실행해 마무리"
+          }
+        ]
+      }
+    ],
+    learnings:
+      "AI에게 여러 단계를 맡길 때 중요한 것은 AI를 더 똑똑하게 만드는 일보다, 어디서 멈추고 무엇을 사람이 볼지 정하는 일이었습니다. 지시문은 부탁이고, 확인 단계와 금지 명령 차단은 구조입니다. 실제로 첫 실행에서 사람이 최종 확인에서 잘못된 배치표를 잡았고, 업로드가 그 뒤로 묶여 있었기 때문에 잘못된 영상은 올라가지 않았습니다."
   },
   {
     slug: "onginote",
