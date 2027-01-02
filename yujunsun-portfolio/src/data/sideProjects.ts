@@ -40,7 +40,7 @@ export const sideProjects: SideProject[] = [
     name: "체크플로",
     status: "local",
     description:
-      "AI가 일하고, 사람이 봐야 할 곳에서 멈추는 데스크톱 업무 자동화 앱. 외부 프로그램에 맡기던 덱각의 쇼츠 제작(11단계)을 직접 만든 Electron 앱으로 옮겼습니다. AI 단계는 내 PC의 Claude Code 구독으로 돌고, 사람이 확인하기 전에는 업로드가 실행되지 않습니다.",
+      "AI가 일하고, 사람이 봐야 할 곳에서 멈추는 데스크톱 업무 자동화 앱. 외부 프로그램에 맡기던 덱각의 쇼츠 제작(11단계)을 직접 만든 Electron 앱으로 옮겼습니다. AI 단계는 내 PC의 Claude Code 구독으로 돌고, 사람이 확인하기 전에는 업로드가 실행되지 않습니다. 켜면 밤사이 수집·전적·유튜브 숫자를 모은 현황 화면이 먼저 보입니다.",
     stack: "Electron · Node.js · Claude Code (headless)",
     detailSlug: "checkflow",
     image: {

@@ -21,7 +21,7 @@ import deckgakDeck from "@assets/projects/deckgak/03-deck-deckgak.png"
 import checkflowAiStep from "@assets/projects/checkflow/01-ai-step-checkflow.png"
 import checkflowGate from "@assets/projects/checkflow/02-gate-checkflow.png"
 import checkflowRetry from "@assets/projects/checkflow/03-retry-checkflow.png"
-import checkflowDone from "@assets/projects/checkflow/04-done-checkflow.png"
+import checkflowDashboard from "@assets/projects/checkflow/05-dashboard-checkflow.png"
 
 const SIDE = "개인 프로젝트"
 
@@ -234,13 +234,13 @@ export const sideProjectDetails: ProjectDetail[] = [
     outcome:
       "AI가 여러 단계를 이어서 일하되, 사람이 확인하기 전에는 다음으로 넘어가지 않는 업무 자동화 앱",
     summary:
-      "AI 작업, 프로그램 실행, 사람 확인을 단계로 이어 붙여 돌리는 데스크톱 앱입니다. 덱각의 쇼츠 제작에 실제로 쓰고 있습니다.",
-    lead: "덱각의 쇼츠는 '유튜브 조사 → 덱 고르기 → 덱 확인(사람) → 원고 → 원고 검수 → 목소리 → 영상 → 표지 → 업로드 초안 → 최종 확인 → 업로드' 11단계로 만듭니다. 처음에는 외부 AI 워크플로우 프로그램에 맡겼는데, 단계가 많아질수록 어디서 멈췄는지, 무엇을 다시 해야 하는지, 비용이 얼마나 드는지 보기 어려웠습니다. 그래서 같은 흐름을 직접 만든 Electron 앱으로 옮겼습니다. AI 단계는 이 PC의 Claude Code를 실행해 구독 안에서 처리하므로 API 키가 필요 없습니다. 개발자가 아니어도 쓸 수 있게 화면 문구는 모두 쉬운 한국어로 쓰고, 버튼은 '실행', '확인하고 계속', '이 단계부터 다시' 세 가지로 줄였습니다.",
+      "AI 작업, 프로그램 실행, 사람 확인을 단계로 이어 붙여 돌리는 데스크톱 앱입니다. 덱각의 쇼츠 제작과 매일 현황 확인에 실제로 쓰고 있습니다.",
+    lead: "덱각의 쇼츠는 '유튜브 조사 → 덱 고르기 → 덱 확인(사람) → 원고 → 원고 검수 → 목소리 → 영상 → 표지 → 업로드 초안 → 최종 확인 → 업로드' 11단계로 만듭니다. 처음에는 외부 AI 워크플로우 프로그램에 맡겼는데, 단계가 많아질수록 어디서 멈췄는지, 무엇을 다시 해야 하는지, 비용이 얼마나 드는지 보기 어려웠습니다. 그래서 같은 흐름을 직접 만든 Electron 앱으로 옮겼습니다. AI 단계는 이 PC의 Claude Code를 실행해 구독 안에서 처리하므로 API 키가 필요 없습니다. 개발자가 아니어도 쓸 수 있게 화면 문구는 모두 쉬운 한국어로 쓰고, 버튼은 '실행', '확인하고 계속', '이 단계부터 다시' 세 가지로 줄였습니다. 컴퓨터를 켜면 체크플로가 열리고, 밤사이 자동 수집·전적·유튜브 숫자를 모은 '덱각 현황' 화면이 먼저 보입니다.",
     meta: [
       { label: "역할", lines: ["1인 기획·개발", "AI 에이전트와 협업"] },
       {
         label: "운영",
-        lines: ["내 PC에서 실행 (트레이 상주)", "매일 정한 시간 예약 실행"]
+        lines: ["내 PC에서 실행 (켜면 자동 시작)", "예약 실행 · 30분마다 현황 갱신"]
       },
       {
         label: "기술",
@@ -252,6 +252,12 @@ export const sideProjectDetails: ProjectDetail[] = [
       }
     ],
     images: [
+      {
+        src: checkflowDashboard,
+        alt: "체크플로 덱각 현황 화면",
+        caption:
+          "덱각 현황 — 새벽 자동 실행, 영상 수집 14일 추이, 검수 대기, 전적과 티어 변화를 켜자마자 한 화면에서 확인"
+      },
       {
         src: checkflowAiStep,
         alt: "체크플로 AI 단계 결과 화면",
@@ -269,11 +275,6 @@ export const sideProjectDetails: ProjectDetail[] = [
         alt: "체크플로 다시 하기",
         caption:
           "다시 하기 — 고칠 단계와 메모를 고르면, AI가 그 메모를 보고 그 단계부터 다시 함 (데모 작업)"
-      },
-      {
-        src: checkflowDone,
-        alt: "체크플로 11단계 완료 화면",
-        caption: "실제 실행 — 11단계를 마치고 비공개 업로드까지 끝난 모습"
       }
     ],
     diagram: {
@@ -324,6 +325,27 @@ export const sideProjectDetails: ProjectDetail[] = [
           {
             label: "결과",
             text: "검수 이후 5단계만 다시 돌아 고친 배치표로 영상을 새로 만든 뒤 비공개로 업로드. 업로드가 확인 뒤로 묶여 있어 잘못된 영상은 올라가지 않음"
+          }
+        ]
+      },
+      {
+        title: "흩어진 운영 숫자를 켜자마자 한 화면에서 보기",
+        steps: [
+          {
+            label: "문제",
+            text: "덱각을 운영하려면 매일 아침 새벽 자동 수집이 성공했는지(GitHub Actions), 영상이 몇 개 분석됐는지와 검수할 덱(사이트 관리자 화면), 쇼츠 조회수(유튜브)를 각각 열어 봐야 했습니다."
+          },
+          {
+            label: "판단",
+            text: "체크플로는 덱각을 몰라도 되게 했습니다. 앱은 '카드 JSON을 내놓는 명령'을 정해진 간격으로 돌려 그리기만 하고, 숫자를 모으는 일은 덱각 폴더의 읽기 전용 스크립트가 맡습니다. DB 주소와 키가 덱각 폴더 밖으로 나가지 않고, 다른 서비스도 스크립트 하나로 붙일 수 있습니다."
+          },
+          {
+            label: "구현",
+            text: "스크립트는 DB, GitHub CLI, YouTube Data API에서 숫자를 모아 카드 8개(자동 실행, 영상 수집, 검수 대기, 전적과 티어, 지금 뜨는 덱, 유튜브, 사이트 방문, 검색)로 냅니다. 앱은 받은 JSON을 정해진 모양으로 줄여 그리고 https 링크만 열며, 마지막 결과를 저장해 켜자마자 보여주고 실패하면 지난 결과와 이유를 함께 보여줍니다."
+          },
+          {
+            label: "결과",
+            text: "컴퓨터를 켜면 30분마다 갱신되는 현황 화면이 먼저 열림. 만들면서 자동 시작이 앱 폴더 없이 등록돼 빈 창이 뜨던 문제와, 화면 보안 설정(CSP)에 막혀 진행 막대가 늘 꽉 차 보이던 문제도 찾아 고침"
           }
         ]
       },
